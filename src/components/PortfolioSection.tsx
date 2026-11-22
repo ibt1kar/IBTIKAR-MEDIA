@@ -184,7 +184,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenOrderM
                 className="ib-glass ib-lift p-3 rounded-[28px] flex flex-col h-full cursor-pointer group text-right"
               >
                 {/* Media Block: 16/10 aspect ratio, radius 20px */}
-                <div className="relative rounded-[20px] aspect-[16/10] overflow-hidden bg-[#0F1030] shrink-0">
+                <div className="relative rounded-[20px] aspect-[16/10] overflow-hidden bg-[#141144] shrink-0">
                   {item.images && item.images.length > 1 && !item.isPresentationDeck ? (
                     <div className="grid grid-cols-2 h-full w-full gap-0.5">
                       {item.images.map((imgUrl, i) => (

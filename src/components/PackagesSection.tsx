@@ -75,7 +75,7 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({ onOpenOrderMod
                       : 'border-transparent hover:text-white'
                   }`}
                 >
-                  <IconComponent className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#070718]' : 'text-[#EF4A3C]'}`} />
+                  <IconComponent className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#141144]' : 'text-[#EF4A3C]'}`} />
                   <span>{group.serviceTitle}</span>
                 </button>
               );
@@ -171,8 +171,8 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({ onOpenOrderMod
               >
                 {/* Popular Badge */}
                 {isPopular && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#EF4A3C] text-[#070718] font-extrabold text-xs shadow-lg whitespace-nowrap inline-flex items-center gap-1.5">
-                    <Star className="w-3.5 h-3.5 fill-[#070718]" />
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#EF4A3C] text-[#141144] font-extrabold text-xs shadow-lg whitespace-nowrap inline-flex items-center gap-1.5">
+                    <Star className="w-3.5 h-3.5 fill-[#141144]" />
                     <span>الباقة الأكثر طلباً</span>
                   </div>
                 )}

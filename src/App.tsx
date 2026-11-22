@@ -42,7 +42,7 @@ export default function App() {
 
   return (
     <AuthProvider>
-      <div className="ib-page min-h-screen font-['Thmanyah_Sans',sans-serif] selection:bg-[#EF4A3C] selection:text-[#070718]">
+      <div className="ib-page min-h-screen font-['Thmanyah_Sans',sans-serif] selection:bg-[#EF4A3C] selection:text-[#141144]">
         {/* Ambient Radial Glows & Fading 72px Grid */}
         <AnimatedBackground />
 

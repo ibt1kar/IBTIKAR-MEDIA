@@ -180,7 +180,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={() => setUserDropdownOpen(!userDropdownOpen)}
                   className="ib-chip min-h-[44px] flex items-center gap-2 px-3 py-1.5 rounded-full text-white text-xs font-bold transition-all cursor-pointer hover:border-[#EF4A3C]/60"
                 >
-                  <span className="w-7 h-7 rounded-full bg-[#EF4A3C] text-[#070718] flex items-center justify-center text-xs font-black">
+                  <span className="w-7 h-7 rounded-full bg-[#EF4A3C] text-[#141144] flex items-center justify-center text-xs font-black">
                     {(userProfile?.name || user.displayName || 'ع').trim().charAt(0)}
                   </span>
                   <span className="max-w-[96px] truncate text-white">
@@ -253,7 +253,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 title="حسابي"
                 aria-label="حسابي"
               >
-                <span className="w-7 h-7 rounded-full bg-[#EF4A3C] text-[#070718] flex items-center justify-center text-xs font-black">
+                <span className="w-7 h-7 rounded-full bg-[#EF4A3C] text-[#141144] flex items-center justify-center text-xs font-black">
                   {(userProfile?.name || user.displayName || 'ع').trim().charAt(0)}
                 </span>
               </button>
@@ -280,12 +280,12 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Drawer Navigation overlay */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-[var(--z-drawer)] lg:hidden flex flex-col justify-between bg-[#070718]/95 backdrop-blur-2xl pt-24 pb-24 px-6 overflow-y-auto">
+        <div className="fixed inset-0 z-[var(--z-drawer)] lg:hidden flex flex-col justify-between bg-[#141144]/95 backdrop-blur-2xl pt-24 pb-24 px-6 overflow-y-auto">
           <div className="space-y-3">
             {user ? (
               <div className="ib-glass p-4 rounded-3xl space-y-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#EF4A3C] text-[#070718] flex items-center justify-center text-sm font-black">
+                  <div className="w-10 h-10 rounded-full bg-[#EF4A3C] text-[#141144] flex items-center justify-center text-sm font-black">
                     {(userProfile?.name || user.displayName || 'ع').trim().charAt(0)}
                   </div>
                   <div className="flex-1 truncate">

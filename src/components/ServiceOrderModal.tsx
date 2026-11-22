@@ -242,7 +242,7 @@ ${notes || 'لا يوجد ملاحظات إضافية'}`;
                     <select
                       value={selectedPackageGroup}
                       onChange={(e) => handleGroupChange(e.target.value)}
-                      className="w-full glass-input rounded-2xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-[var(--accent-coral)] bg-[#161845] text-white"
+                      className="w-full glass-input rounded-2xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-[var(--accent-coral)] bg-[#141144] text-white"
                     >
                       {SERVICE_PACKAGES_DATA.map((group) => (
                         <option key={group.id} value={group.id} className="bg-[var(--bg-mid)] text-white">
@@ -259,7 +259,7 @@ ${notes || 'لا يوجد ملاحظات إضافية'}`;
                     <select
                       value={selectedPackageId}
                       onChange={(e) => setSelectedPackageId(e.target.value)}
-                      className="w-full glass-input rounded-2xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-[var(--accent-coral)] bg-[#161845] text-white"
+                      className="w-full glass-input rounded-2xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-[var(--accent-coral)] bg-[#141144] text-white"
                     >
                       {currentGroup.packages.map((pkg) => (
                         <option key={pkg.id} value={pkg.id} className="bg-[var(--bg-mid)] text-white">
@@ -294,7 +294,7 @@ ${notes || 'لا يوجد ملاحظات إضافية'}`;
                   <select
                     value={selectedService}
                     onChange={(e) => setSelectedService(e.target.value)}
-                    className="w-full glass-input rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-[var(--accent-coral)] bg-[#161845] text-white"
+                    className="w-full glass-input rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-[var(--accent-coral)] bg-[#141144] text-white"
                   >
                     {SERVICES_DATA.map((srv) => (
                       <option key={srv.id} value={srv.id} className="bg-[var(--bg-mid)] text-white">

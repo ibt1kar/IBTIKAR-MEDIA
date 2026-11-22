@@ -104,7 +104,7 @@ export const PresentationViewerModal: React.FC<PresentationViewerModalProps> = (
         }`}
       >
         {/* Top Control Bar */}
-        <header className="sticky top-0 z-30 flex items-center justify-between px-3 sm:px-6 py-3 bg-[#0F1030]/95 backdrop-blur-2xl border-b border-[var(--card-border)] shrink-0">
+        <header className="sticky top-0 z-30 flex items-center justify-between px-3 sm:px-6 py-3 bg-[#141144]/95 backdrop-blur-2xl border-b border-[var(--card-border)] shrink-0">
           
           {/* Back Button & Project Title */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -204,7 +204,7 @@ export const PresentationViewerModal: React.FC<PresentationViewerModalProps> = (
         </header>
 
         {/* Scroll Instruction Ribbon */}
-        <div className="bg-[#0F1030]/90 border-b border-[var(--card-border)] px-4 py-2 flex items-center justify-between text-[11px] sm:text-xs text-[var(--text-muted)] shrink-0">
+        <div className="bg-[#141144]/90 border-b border-[var(--card-border)] px-4 py-2 flex items-center justify-between text-[11px] sm:text-xs text-[var(--text-muted)] shrink-0">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             <span>تصفح {isInfographic ? 'ألبوم تصاميم الإنفوجرافيك والبيانات' : isSocialMedia ? 'معرض التصاميم' : isBrandIdentity ? 'ملف الهوية البصرية' : 'العرض التقديمي'} بالتمرير الرأسي المستمر من الأعلى إلى الأسفل</span>
@@ -219,7 +219,7 @@ export const PresentationViewerModal: React.FC<PresentationViewerModalProps> = (
         <div 
           ref={containerRef}
           onScroll={handleScroll}
-          className="flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-6 space-y-4 sm:space-y-6 scroll-smooth bg-[rgba(10,10,36,0.92)]"
+          className="flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-6 space-y-4 sm:space-y-6 scroll-smooth bg-[#141144]/95"
         >
           {slides.map((slideUrl, idx) => {
             const slideNumber = idx + 1;
@@ -374,7 +374,7 @@ export const PresentationViewerModal: React.FC<PresentationViewerModalProps> = (
         </div>
 
         {/* Floating Bottom Quick Navigator Bar */}
-        <footer className="px-4 py-2 bg-[#0F1030]/95 backdrop-blur-2xl border-t border-[var(--card-border)] flex items-center justify-between text-xs text-gray-300 shrink-0">
+        <footer className="px-4 py-2 bg-[#141144]/95 backdrop-blur-2xl border-t border-[var(--card-border)] flex items-center justify-between text-xs text-gray-300 shrink-0">
           <div className="flex items-center gap-2">
             {/* Back Button in Footer */}
             <button

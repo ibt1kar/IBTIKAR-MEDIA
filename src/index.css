@@ -49,9 +49,9 @@
 }
 
 :root {
-  --bg-start: #070718;
-  --bg-mid: #11103A;
-  --card-bg: linear-gradient(135deg, rgba(120, 120, 255, 0.14) 0%, rgba(91, 91, 224, 0.06) 50%, rgba(22, 24, 69, 0.30) 100%);
+  --bg-start: #141144;
+  --bg-mid: #141144;
+  --card-bg: linear-gradient(135deg, rgba(120, 120, 255, 0.14) 0%, rgba(91, 91, 224, 0.06) 50%, rgba(20, 17, 68, 0.42) 100%);
   --card-border: rgba(160, 160, 255, 0.22);
   --accent-coral: #EF4A3C;
   --accent-indigo: #5B5BE0;
@@ -144,16 +144,16 @@ section, [id] {
   
   body {
     font-family: 'Thmanyah Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-    background-color: #070718;
+    background-color: #141144;
     background-image:
       /* 1. Blue-indigo glow, top-right corner */
       radial-gradient(ellipse 75% 55% at 100% 0%, rgba(40, 38, 140, 0.55) 0%, rgba(25, 22, 85, 0.30) 40%, transparent 70%),
       /* 2. Coral-orange glow, bottom-left corner */
       radial-gradient(ellipse 70% 50% at 0% 100%, rgba(239, 74, 60, 0.30) 0%, rgba(150, 40, 45, 0.18) 40%, transparent 70%),
-      /* 3. Near-black shadow, bottom-right corner */
-      radial-gradient(ellipse 65% 45% at 100% 100%, rgba(2, 2, 10, 0.85) 0%, rgba(4, 4, 16, 0.5) 45%, transparent 75%),
-      /* 4. Base diagonal: dark navy at top-left, deepening toward bottom-right */
-      linear-gradient(160deg, #0B0B2B 0%, #11103A 35%, #0A0A22 70%, #050510 100%);
+      /* 3. Deep navy shadow, bottom-right corner */
+      radial-gradient(ellipse 65% 45% at 100% 100%, rgba(12, 10, 46, 0.70) 0%, rgba(20, 17, 68, 0.45) 45%, transparent 75%),
+      /* 4. Base diagonal grounded in #141144 */
+      linear-gradient(160deg, #141144 0%, #141144 55%, #0f0d36 100%);
     background-attachment: fixed;
     background-repeat: no-repeat;
     background-size: cover;
@@ -177,7 +177,7 @@ section, [id] {
 .glass-dropdown,
 [class*="bg-[var(--card-bg)]"] {
   position: relative;
-  background: linear-gradient(135deg, rgba(120, 120, 255, 0.14) 0%, rgba(91, 91, 224, 0.06) 50%, rgba(22, 24, 69, 0.30) 100%) !important;
+  background: linear-gradient(135deg, rgba(120, 120, 255, 0.14) 0%, rgba(91, 91, 224, 0.06) 50%, rgba(20, 17, 68, 0.42) 100%) !important;
   backdrop-filter: blur(20px) saturate(140%) !important;
   -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
   border: 1px solid rgba(160, 160, 255, 0.22) !important;
@@ -233,7 +233,7 @@ section, [id] {
 .glass-panel-featured {
   border-color: var(--accent-coral) !important;
   border-top-color: #ff8b7e !important;
-  background: linear-gradient(135deg, rgba(239, 74, 60, 0.18) 0%, rgba(91, 91, 224, 0.08) 50%, rgba(22, 24, 69, 0.32) 100%) !important;
+  background: linear-gradient(135deg, rgba(239, 74, 60, 0.18) 0%, rgba(91, 91, 224, 0.08) 50%, rgba(20, 17, 68, 0.44) 100%) !important;
   box-shadow: 
     0 8px 32px rgba(5, 5, 25, 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.20),
@@ -331,7 +331,7 @@ a[class*="bg-[var(--accent-coral)]"]:hover {
 
 /* Inputs on Glass */
 .glass-input {
-  background: rgba(10, 10, 36, 0.50) !important;
+  background: rgba(20, 17, 68, 0.55) !important;
   backdrop-filter: blur(10px) !important;
   -webkit-backdrop-filter: blur(10px) !important;
   border: 1px solid rgba(160, 160, 255, 0.22) !important;
@@ -343,12 +343,12 @@ a[class*="bg-[var(--accent-coral)]"]:hover {
   outline: none !important;
   border-color: var(--accent-coral) !important;
   box-shadow: 0 0 0 3px rgba(239, 74, 60, 0.25) !important;
-  background: rgba(22, 24, 69, 0.70) !important;
+  background: rgba(20, 17, 68, 0.78) !important;
 }
 
 /* Navigation Bar */
 .glass-nav {
-  background: linear-gradient(135deg, rgba(120, 120, 255, 0.12) 0%, rgba(91, 91, 224, 0.05) 50%, rgba(10, 10, 36, 0.75) 100%) !important;
+  background: linear-gradient(135deg, rgba(120, 120, 255, 0.12) 0%, rgba(91, 91, 224, 0.05) 50%, rgba(20, 17, 68, 0.78) 100%) !important;
   backdrop-filter: blur(20px) saturate(140%) !important;
   -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
   border-bottom: 1px solid rgba(160, 160, 255, 0.22) !important;
@@ -448,7 +448,7 @@ a[class*="bg-[var(--accent-coral)]"]:hover {
   .glass-dropdown,
   .glass-nav,
   [class*="bg-[var(--card-bg)]"] {
-    background: rgba(22, 24, 69, 0.92) !important;
+    background: rgba(20, 17, 68, 0.94) !important;
   }
 }
 
@@ -510,7 +510,7 @@ a[class*="bg-[var(--accent-coral)]"]:hover {
 
   .shortcuts-item.active {
     background-color: #EF4A3C !important;
-    color: #070718 !important;
+    color: #141144 !important;
     border-color: #EF4A3C !important;
     box-shadow: 0 8px 20px rgba(239, 74, 60, 0.28) !important;
   }
@@ -596,7 +596,7 @@ a[class*="bg-[var(--accent-coral)]"]:hover {
     display: flex !important;
     justify-content: space-around !important;
     align-items: center !important;
-    background: rgba(11, 11, 43, 0.86) !important;
+    background: rgba(20, 17, 68, 0.88) !important;
     backdrop-filter: blur(16px) !important;
     -webkit-backdrop-filter: blur(16px) !important;
     border-top: 1px solid rgba(160, 160, 255, 0.22) !important;
@@ -685,7 +685,7 @@ a[class*="bg-[var(--accent-coral)]"]:hover {
   /* Active item highlight: circle / glow behind active icon, coral accent */
   .shortcuts-item.active .shortcuts-icon-wrap {
     background-color: var(--accent-coral) !important;
-    color: #070718 !important;
+    color: #141144 !important;
     box-shadow: 0 0 12px rgba(239, 74, 60, 0.5) !important;
   }
 
@@ -760,7 +760,7 @@ a[class*="bg-[var(--accent-coral)]"]:hover {
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   @media (max-width: 1023px) {
     .shortcuts-nav {
-      background: rgba(14, 14, 45, 0.95) !important;
+      background: rgba(20, 17, 68, 0.95) !important;
     }
   }
 }
@@ -774,7 +774,7 @@ body:has(input:focus, textarea:focus, select:focus) .shortcuts-nav {
 
 /* ===== Ibtikar Liquid Glass ===== */
 :root{
-  --ib-bg:#070718; --ib-surface:#0F1030; --ib-card:#161845; --ib-navy:#141144;
+  --ib-bg:#141144; --ib-surface:#141144; --ib-card:#1a1754; --ib-navy:#141144;
   --ib-coral:#EF4A3C; --ib-coral-hover:#ff6252; --ib-indigo:#4F3FD6;
   --ib-text:#ffffff; --ib-body:#C9CBEA; --ib-muted:#9A9CC8; --ib-coral-soft:#ffb3aa;
 }
@@ -810,7 +810,7 @@ body:has(input:focus, textarea:focus, select:focus) .shortcuts-nav {
   -webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .ib-glass,.ib-chip{background:rgba(15,16,48,.92)}
+  .ib-glass,.ib-chip{background:rgba(20,17,68,.94)}
   .ib-glass-coral{background:rgba(48,20,38,.94)}
 }
 
@@ -848,7 +848,7 @@ body:has(input:focus, textarea:focus, select:focus) .shortcuts-nav {
 .ib-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;box-sizing:border-box;
   padding:14px 28px;border-radius:999px;font-weight:700;font-size:16px;cursor:pointer;transition:transform .25s ease,background .25s ease,border-color .25s ease}
 .ib-btn:hover{transform:translateY(-3px)}
-.ib-btn-coral{background:var(--ib-coral);color:#070718;border:1px solid var(--ib-coral)}
+.ib-btn-coral{background:var(--ib-coral);color:#141144;border:1px solid var(--ib-coral)}
 .ib-btn-coral:hover{background:var(--ib-coral-hover);border-color:var(--ib-coral-hover)}
 
 /* Cards, rows, pills */
@@ -856,7 +856,7 @@ body:has(input:focus, textarea:focus, select:focus) .shortcuts-nav {
 .ib-lift:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.28)}
 .ib-pill{cursor:pointer;min-height:44px;padding:11px 20px;border-radius:999px;font-size:15px;font-weight:600;color:#D5D6F0;transition:background .2s,border-color .2s,color .2s}
 .ib-pill:hover{border-color:var(--ib-coral)}
-.ib-pill.is-active{background:var(--ib-coral);color:#070718;border-color:var(--ib-coral)}
+.ib-pill.is-active{background:var(--ib-coral);color:#141144;border-color:var(--ib-coral)}
 .ib-row{width:100%;text-align:start;background:none;border:none;border-radius:16px;padding:14px 18px;min-height:48px;
   font-size:16px;font-weight:600;color:#B4B6DC;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;transition:color .2s}
 .ib-row:hover{color:#fff}
