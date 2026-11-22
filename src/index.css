@@ -624,7 +624,7 @@ a[class*="bg-[var(--accent-coral)]"]:hover {
     flex: 1 1 0% !important;
     min-width: 0 !important;
     min-height: 44px !important;
-    padding: 2px 1px !important;
+    padding: 2px 0.5px !important;
     gap: 2px !important;
     border-radius: 8px !important;
     cursor: pointer;
@@ -634,8 +634,8 @@ a[class*="bg-[var(--accent-coral)]"]:hover {
   }
 
   .shortcuts-icon-wrap {
-    width: 28px !important;
-    height: 28px !important;
+    width: 26px !important;
+    height: 26px !important;
     border-radius: 9999px !important;
     display: flex !important;
     align-items: center !important;
@@ -672,12 +672,12 @@ a[class*="bg-[var(--accent-coral)]"]:hover {
   }
 
   .shortcuts-label-first {
-    font-size: 10.5px !important;
+    font-size: 10px !important;
     font-weight: 600 !important;
   }
 
   .shortcuts-label-second {
-    font-size: 9.5px !important;
+    font-size: 8.5px !important;
     font-weight: 500 !important;
     opacity: 0.9;
   }

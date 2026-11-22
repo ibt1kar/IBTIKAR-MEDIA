@@ -109,16 +109,20 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-[var(--z-header)] pointer-events-none px-3 sm:px-6 lg:px-8 pt-3 lg:pt-[22px]">
-        <div
-          className={`max-w-[1200px] mx-auto ib-glass rounded-full pointer-events-auto transition-all duration-300 px-3 sm:px-5 py-2 flex items-center justify-between gap-2 min-h-[60px] lg:min-h-[68px] ${
-            scrolled ? 'border-white/20 shadow-[0_20px_50px_rgba(2,2,20,0.65)]' : ''
-          }`}
-        >
+      <header className="fixed top-0 left-0 right-0 z-[var(--z-header)] pointer-events-none px-3 sm:px-6 lg:px-8 pt-[max(0.75rem,env(safe-area-inset-top))] lg:pt-[max(1.375rem,env(safe-area-inset-top))]">
+        <div className="max-w-[1200px] mx-auto relative pointer-events-auto px-3 sm:px-5 py-2 flex items-center justify-between gap-2 min-h-[60px] lg:min-h-[68px]">
+          {/* Glass Pill Background (sibling layer so backdrop-filter does not trap fixed bottom nav on mobile) */}
+          <div
+            aria-hidden="true"
+            className={`ib-glass absolute inset-0 rounded-full pointer-events-none z-0 transition-all duration-300 ${
+              scrolled ? 'border-white/20 shadow-[0_20px_50px_rgba(2,2,20,0.65)]' : ''
+            }`}
+          />
+
           {/* Brand Logo (Right / Start in RTL) */}
           <button
             onClick={() => handleNavClick('home')}
-            className="flex items-center group text-right shrink min-w-0 min-h-[44px] px-0.5 sm:px-1 cursor-pointer"
+            className="relative z-10 flex items-center group text-right shrink min-w-0 min-h-[44px] px-0.5 sm:px-1 cursor-pointer"
             title="منصة ابتكار - الصفحة الرئيسية"
           >
             <Logo
@@ -161,7 +165,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           {/* Desktop Action Buttons (Left / End in RTL) */}
-          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+          <div className="relative z-10 hidden lg:flex items-center gap-2.5 shrink-0">
             {!user ? (
               <button
                 onClick={openAuthModal}
@@ -233,7 +237,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Mobile Header Row (max-width: 1023px) */}
-          <div className="flex lg:hidden items-center gap-1 sm:gap-1.5 shrink-0">
+          <div className="relative z-10 flex lg:hidden items-center gap-1 sm:gap-1.5 shrink-0">
             {!user ? (
               <button
                 onClick={openAuthModal}
