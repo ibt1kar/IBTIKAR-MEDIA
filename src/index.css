@@ -819,7 +819,7 @@ body:has(input:focus, textarea:focus, select:focus) .shortcuts-nav {
 .ib-sec{padding-top:clamp(80px,10vw,128px)}
 .ib-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
 .ib-bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
-.ib-c7{grid-column:span 7}.ib-c5{grid-column:span 5}.ib-c6{grid-column:span 6}
+.ib-c7{grid-column:span 7}.ib-c5{grid-column:span 5}.ib-c6{grid-column:span 6}.ib-c4{grid-column:span 4}
 .ib-pk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:stretch}
 .ib-split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px;align-items:stretch}
 .ib-works-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}

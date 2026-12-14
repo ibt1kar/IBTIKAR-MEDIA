@@ -59,6 +59,8 @@ export interface PortfolioItem {
   clientName: string;
   image: string;
   images?: string[];
+  videoUrl?: string;
+  previewTime?: number;
   description: string;
   tags: string[];
   results?: string;

@@ -40,7 +40,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ setActiveTab, onOp
             <div className="md:col-span-5 space-y-5">
               <Logo size="lg" />
               <p className="text-sm sm:text-base text-[#C9CBEA] leading-[1.9] max-w-md">
-                وكالة إعلامية وإبداعية متكاملة، تقدم حلولاً تسويقية واستراتيجية مبنية على عقود شهرية مستدامة لتطوير ونمو البراندات والمشاريع.
+                وكالة إعلامية وإبداعية متكاملة، تقدم حلولاً تسويقية واستراتيجية مبنية على عقود شهرية وسنوية لتطوير ونمو البراندات والمشاريع.
               </p>
               <div className="pt-2 text-xs sm:text-sm text-[#ffb3aa]">
                 <strong>معرف الحسابات الموحد:</strong>{' '}

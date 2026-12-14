@@ -64,7 +64,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenOrderModal }) 
               <div className="space-y-2">
                 <div className="flex items-center gap-2 text-[#ffb3aa] font-bold text-sm sm:text-base">
                   <Zap className="w-4 h-4 text-[#EF4A3C] shrink-0" />
-                  <span>عقود شهرية مستدامة</span>
+                  <span>عقود شهرية وسنوية</span>
                 </div>
                 <p className="text-xs sm:text-sm text-[#9A9CC8] leading-relaxed">
                   نعمل كفريق تسويق وتصميم داخلي مخصص لمشروعك يضمن لك الاستمرارية دون انقطاع.

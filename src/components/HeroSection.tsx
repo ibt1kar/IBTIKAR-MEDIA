@@ -13,7 +13,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onExploreServices,
 }) => {
   const heroBullets = [
-    'عقود شهرية مستدامة',
+    'عقود شهرية وسنوية',
     'صناعة هوية كاملة',
     'إمكانية تصاميم خاصة',
   ];
@@ -26,7 +26,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="space-y-7 text-right">
             <div className="ib-eyebrow ib-chip">
               <span className="w-2 h-2 rounded-full bg-[#EF4A3C] shrink-0" />
-              <span>وكالة إعلامية وإبداعية متكاملة - عقود شهرية مستدامة</span>
+              <span>وكالة إعلامية وإبداعية متكاملة - عقود شهرية وسنوية</span>
             </div>
 
             <div className="space-y-4">

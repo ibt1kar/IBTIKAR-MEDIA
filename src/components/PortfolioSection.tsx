@@ -11,6 +11,7 @@ import {
   Layers,
   ArrowRight,
   ArrowLeft,
+  Play,
 } from 'lucide-react';
 import { PresentationViewerModal } from './PresentationViewerModal';
 
@@ -33,7 +34,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenOrderM
     'دعوات إلكترونية',
     'شعارات ومخطوطات',
     'هوية بصرية',
-    'بروفايل وموشن جرافيك',
+    'موشن جرافيك ومونتاج',
   ];
 
   const filteredItems =
@@ -68,6 +69,12 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenOrderM
               item.tags?.includes('إنفوجرافيك') ||
               item.title.includes('إنفوجرافيك') ||
               item.title.includes('انفوجرافيك')
+            );
+          }
+          if (selectedFilter === 'موشن جرافيك ومونتاج') {
+            return (
+              item.category === 'موشن جرافيك ومونتاج' ||
+              item.category === 'بروفايل وموشن جرافيك'
             );
           }
           return item.category === selectedFilter;
@@ -185,7 +192,23 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenOrderM
               >
                 {/* Media Block: 16/10 aspect ratio, radius 20px */}
                 <div className="relative rounded-[20px] aspect-[16/10] overflow-hidden bg-[#141144] shrink-0">
-                  {item.images && item.images.length > 1 && !item.isPresentationDeck ? (
+                  {item.videoUrl ? (
+                    <>
+                      <video
+                        src={`${item.videoUrl}#t=${item.previewTime ?? 4}`}
+                        muted
+                        playsInline
+                        preload="metadata"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#141144]/75 via-transparent to-black/20 pointer-events-none" />
+                      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <span className="w-12 h-12 rounded-full bg-[#EF4A3C] text-[#141144] flex items-center justify-center shadow-lg shadow-[#EF4A3C]/40 group-hover:scale-110 transition-transform">
+                          <Play className="w-5 h-5 fill-[#141144] mr-[-2px]" />
+                        </span>
+                      </div>
+                    </>
+                  ) : item.images && item.images.length > 1 && !item.isPresentationDeck ? (
                     <div className="grid grid-cols-2 h-full w-full gap-0.5">
                       {item.images.map((imgUrl, i) => (
                         <div key={i} className="relative h-full overflow-hidden">
@@ -296,7 +319,15 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenOrderM
 
                   {/* Card Action Hint */}
                   <div className="pt-3 mt-1 border-t border-white/10 flex items-center justify-between text-xs font-bold text-[#EF4A3C]">
-                    {item.isPresentationDeck ? (
+                    {item.videoUrl ? (
+                      <>
+                        <span className="inline-flex items-center gap-1.5">
+                          <Play className="w-4 h-4 shrink-0 fill-[#EF4A3C]" />
+                          <span>شاهد فيديو الموشن جرافيك</span>
+                        </span>
+                        <ArrowLeft className="w-4 h-4 shrink-0" />
+                      </>
+                    ) : item.isPresentationDeck ? (
                       <>
                         <span className="inline-flex items-center gap-1.5">
                           <FolderOpen className="w-4 h-4 shrink-0" />
@@ -358,7 +389,18 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenOrderM
             </div>
 
             <div className="space-y-6">
-              {activeProject.images && activeProject.images.length > 1 ? (
+              {activeProject.videoUrl ? (
+                <div className="mx-auto w-full max-w-[320px] sm:max-w-[360px] aspect-[9/16] max-h-[62vh] rounded-[22px] overflow-hidden bg-black border border-white/15 shadow-2xl">
+                  <video
+                    key={activeProject.id}
+                    src={activeProject.videoUrl}
+                    controls
+                    autoPlay
+                    playsInline
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+              ) : activeProject.images && activeProject.images.length > 1 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {activeProject.images.map((imgUrl, idx) => (
                     <div key={idx} className="rounded-[20px] overflow-hidden h-56 sm:h-64 relative bg-black/40">

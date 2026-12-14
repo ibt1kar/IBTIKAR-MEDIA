@@ -16,6 +16,8 @@ import {
   X,
   Check,
   Send,
+  Globe,
+  QrCode,
 } from 'lucide-react';
 
 interface ServicesSectionProps {
@@ -47,13 +49,17 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenOrderMod
         return Target;
       case 'FileText':
         return FileText;
+      case 'Globe':
+        return Globe;
+      case 'QrCode':
+        return QrCode;
       default:
         return Sparkles;
     }
   };
 
-  // Bento alternating spans: 7+5, 5+7, 6+6
-  const bentoSpans = ['ib-c7', 'ib-c5', 'ib-c5', 'ib-c7', 'ib-c6', 'ib-c6'];
+  // Bento spans balanced for 9 cards: 7+5, 5+7, 6+6, 4+4+4
+  const bentoSpans = ['ib-c7', 'ib-c5', 'ib-c5', 'ib-c7', 'ib-c6', 'ib-c6', 'ib-c4', 'ib-c4', 'ib-c4'];
 
   return (
     <section id="services" className="ib-sec">
