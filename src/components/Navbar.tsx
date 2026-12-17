@@ -123,7 +123,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             onClick={() => handleNavClick('home')}
             className="relative z-10 flex items-center group text-right shrink min-w-0 min-h-[44px] px-0.5 sm:px-1 cursor-pointer"
-            title="منصة ابتكار - الصفحة الرئيسية"
+            title="وكالة ابتكار - الصفحة الرئيسية"
           >
             <Logo
               size="md"

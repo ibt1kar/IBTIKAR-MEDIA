@@ -31,15 +31,17 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ setActiveTab, onOp
   ];
 
   return (
-    <footer className="ib-sec pb-10 text-right">
+    <footer className="ib-sec pb-10 text-center">
       <div className="ib-container space-y-6">
         {/* Main Footer Glass Panel with 3 Groups */}
         <div className="ib-glass rounded-[34px] p-[clamp(28px,4vw,48px)]">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
             {/* Group 1: Logo + Tagline + Unified Handle */}
-            <div className="md:col-span-5 space-y-5">
-              <Logo size="lg" />
-              <p className="text-sm sm:text-base text-[#C9CBEA] leading-[1.9] max-w-md">
+            <div className="md:col-span-5 space-y-5 flex flex-col items-center text-center">
+              <div className="flex justify-center">
+                <Logo size="lg" />
+              </div>
+              <p className="text-sm sm:text-base text-[#C9CBEA] leading-[1.9] max-w-md mx-auto">
                 وكالة إعلامية وإبداعية متكاملة، تقدم حلولاً تسويقية واستراتيجية مبنية على عقود شهرية وسنوية لتطوير ونمو البراندات والمشاريع.
               </p>
               <div className="pt-2 text-xs sm:text-sm text-[#ffb3aa]">
@@ -49,17 +51,17 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ setActiveTab, onOp
             </div>
 
             {/* Group 2: Quick Links & Unified Social Channels */}
-            <div className="md:col-span-3 space-y-5">
+            <div className="md:col-span-3 space-y-5 text-center">
               <h4 className="text-sm font-bold text-[#ffb3aa]">
                 روابط سريعة ومنصاتنا
               </h4>
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs sm:text-sm text-[#C9CBEA]">
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs sm:text-sm text-[#C9CBEA] justify-items-center">
                 {quickLinks.map((lnk) => (
                   <li key={lnk.id}>
                     <button
                       type="button"
                       onClick={() => handleLinkClick(lnk.id)}
-                      className="py-1.5 inline-flex items-center hover:text-[#EF4A3C] transition-colors cursor-pointer text-right"
+                      className="py-1.5 inline-flex items-center justify-center hover:text-[#EF4A3C] transition-colors cursor-pointer text-center"
                     >
                       {lnk.label}
                     </button>
@@ -134,7 +136,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ setActiveTab, onOp
             </div>
 
             {/* Group 3: Contact (Site, @ibt1kar, Phone, CTA) */}
-            <div className="md:col-span-4 space-y-5">
+            <div className="md:col-span-4 space-y-5 text-center">
               <h4 className="text-sm font-bold text-[#ffb3aa]">
                 التواصل المباشر والطلب
               </h4>
@@ -167,7 +169,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ setActiveTab, onOp
                   <span className="flex items-center gap-2.5">
                     <img
                       src="/whatsapp.png"
-                      alt="واتساب منصة ابتكار"
+                      alt="واتساب وكالة ابتكار"
                       className="w-6 h-6 object-contain shrink-0"
                       onError={(e) => {
                         (e.currentTarget as HTMLImageElement).src = '/واتس.png';
@@ -192,9 +194,9 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ setActiveTab, onOp
         </div>
 
         {/* Muted Copyright Line & Scroll to Top below glass panel */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-2 text-xs text-[#9A9CC8]">
-          <p className="text-center sm:text-right">
-            © {new Date().getFullYear()} <strong className="text-white">منصة ابتكار - Ibtikar</strong>. جميع الحقوق محفوظة. وكالة إعلامية وإبداعية متكاملة.
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-2 text-xs text-[#9A9CC8] text-center">
+          <p className="text-center">
+            © {new Date().getFullYear()} <strong className="text-white">وكــــالـــة ابتكـــــار</strong>. جميع الحقوق محفوظة. وكالة إعلامية وإبداعية متكاملة.
           </p>
 
           <button

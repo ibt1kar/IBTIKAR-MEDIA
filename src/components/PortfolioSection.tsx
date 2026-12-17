@@ -140,8 +140,8 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenOrderM
   return (
     <section id="portfolio" className="ib-sec">
       <div className="ib-container">
-        {/* Start-Aligned Section Header */}
-        <div className="space-y-4 mb-10 text-right">
+        {/* Centered Section Header */}
+        <div className="space-y-4 mb-10 text-center">
           <div className="ib-eyebrow ib-chip">
             <span className="w-1.5 h-1.5 rounded-full bg-[#EF4A3C]" />
             <span>قصص نجاح ومشاريع منتقاة</span>
@@ -153,7 +153,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenOrderM
         </div>
 
         {/* Filter Category Pills */}
-        <div className="flex flex-wrap items-center gap-2.5 mb-10">
+        <div className="flex flex-wrap items-center justify-center gap-2.5 mb-10">
           {categories.map((cat) => {
             const isSelected = selectedFilter === cat;
             return (
@@ -188,7 +188,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenOrderM
                     handleCardClick(item);
                   }
                 }}
-                className="ib-glass ib-lift p-3 rounded-[28px] flex flex-col h-full cursor-pointer group text-right"
+                className="ib-glass ib-lift p-3 rounded-[28px] flex flex-col h-full cursor-pointer group text-center"
               >
                 {/* Media Block: 16/10 aspect ratio, radius 20px */}
                 <div className="relative rounded-[20px] aspect-[16/10] overflow-hidden bg-[#141144] shrink-0">
@@ -294,8 +294,8 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenOrderM
 
                   {/* Result line with small coral dot (no inner box) */}
                   {item.results && (
-                    <div className="flex items-start gap-2 pt-2 text-xs text-[#C9CBEA] leading-relaxed">
-                      <span className="w-2 h-2 rounded-full bg-[#EF4A3C] shrink-0 mt-1.5" />
+                    <div className="flex items-center justify-center gap-2 pt-2 text-xs text-[#C9CBEA] leading-relaxed">
+                      <span className="w-2 h-2 rounded-full bg-[#EF4A3C] shrink-0" />
                       <span>
                         <strong className="text-white">
                           {item.isPresentationDeck ? 'الميزة:' : 'النتيجة:'}
@@ -306,7 +306,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenOrderM
                   )}
 
                   {/* Hashtags as tiny muted chips */}
-                  <div className="flex flex-wrap gap-1.5 pt-1">
+                  <div className="flex flex-wrap justify-center gap-1.5 pt-1">
                     {item.tags.map((tag, idx) => (
                       <span
                         key={idx}
@@ -366,7 +366,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenOrderM
           onClick={() => setActiveProject(null)}
         >
           <div
-            className="relative w-full max-w-2xl glass-panel glass-modal rounded-3xl p-6 sm:p-8 shadow-2xl my-8 text-right"
+            className="relative w-full max-w-2xl glass-panel glass-modal rounded-3xl p-6 sm:p-8 shadow-2xl my-8 text-center"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-6">
@@ -457,8 +457,8 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenOrderM
               </p>
 
               {activeProject.results && (
-                <div className="pt-4 border-t border-white/10 text-emerald-300 flex items-start gap-3 text-sm">
-                  <CheckCircle className="w-5 h-5 shrink-0 mt-0.5" />
+                <div className="pt-4 border-t border-white/10 text-emerald-300 flex items-center justify-center gap-2 text-sm">
+                  <CheckCircle className="w-5 h-5 shrink-0" />
                   <span>
                     <strong>الأثر والنمو المتحقق:</strong> {activeProject.results}
                   </span>

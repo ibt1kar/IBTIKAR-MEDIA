@@ -1082,7 +1082,7 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
 
 export const AGENCY_STATS = [
   { label: 'مشروع ناجح تم تنفيذه', value: '+350' },
-  { label: 'عقد شهري مستدام', value: '+85' },
+  { label: 'عقد شهري وسنوي', value: '+85' },
   { label: 'نسبة رضا العملاء', value: '99%' },
   { label: 'مليون مشاهدة للمحتوى', value: '+45M' }
 ];

@@ -276,7 +276,7 @@ export const AuthModal: React.FC = () => {
         <div className="text-center space-y-2 mb-6">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--accent-coral)]/15 text-[var(--accent-coral)] text-xs font-bold border border-[var(--card-border)]">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>منصة ابتكار الرقمية</span>
+            <span>وكالة ابتكار الرقمية</span>
           </div>
           <h2 className="text-2xl font-black text-white">
             {step === 'input' 
@@ -375,7 +375,7 @@ export const AuthModal: React.FC = () => {
               >
                 سياسة الخصوصية
               </button>
-              <span> الخاصة بمنصة ابتكار.</span>
+              <span> الخاصة بوكالة ابتكار.</span>
             </div>
           </form>
         )}
@@ -503,7 +503,7 @@ export const AuthModal: React.FC = () => {
         {step === 'name' && (
           <form onSubmit={handleCompleteRegistration} className="space-y-4 animate-fade-in">
             <div className="p-4 rounded-2xl bg-gradient-to-br from-[var(--accent-coral)]/10 to-transparent border border-[var(--card-border)] text-center space-y-1">
-              <span className="text-xs font-bold text-[var(--accent-coral)]">أهلاً بك في منصة ابتكار!</span>
+              <span className="text-xs font-bold text-[var(--accent-coral)]">أهلاً بك في وكالة ابتكار!</span>
               <p className="text-xs text-[var(--text-muted)]">
                 يرجى إدخال اسمك الكريم لإكمال تسجيل الحساب ومتابعة مشاريعك وطلباتك.
               </p>
@@ -573,14 +573,14 @@ export const AuthModal: React.FC = () => {
             <div className="text-xs text-gray-300 space-y-3 max-h-60 overflow-y-auto leading-relaxed pl-2">
               {legalModal === 'terms' ? (
                 <>
-                  <p>أهلاً بك في منصة ابتكار. باستخدامك لخدماتنا وتصفحك للموقع، فإنك توافق على الالتزام بكافة الشروط والأحكام التالية:</p>
+                  <p>أهلاً بك في وكالة ابتكار. باستخدامك لخدماتنا وتصفحك للموقع، فإنك توافق على الالتزام بكافة الشروط والأحكام التالية:</p>
                   <p>1. الحساب الشخصي: يلتزم المستخدم بتقديم معلومات اتصال صحيحة ودقيقة لضمان جودة التواصل وتنفيذ المشاريع.</p>
-                  <p>2. حماية الملكية الفكرية: جميع التصاميم والهويات المعروضة محمية بحقوق الطبع والنشر الخاصة بمنصة ابتكار وشركائها.</p>
+                  <p>2. حماية الملكية الفكرية: جميع التصاميم والهويات المعروضة محمية بحقوق الطبع والنشر الخاصة بوكالة ابتكار وشركائها.</p>
                   <p>3. سرية البيانات: نتعهد بالحفاظ على سرية ملفاتك وتفاصيل مشاريعك وعدم مشاركتها مع أي طرف ثالث.</p>
                 </>
               ) : (
                 <>
-                  <p>تلتزم منصة ابتكار بحماية خصوصية زوارها وعملائها بأعلى معايير الأمان:</p>
+                  <p>تلتزم وكالة ابتكار بحماية خصوصية زوارها وعملائها بأعلى معايير الأمان:</p>
                   <p>1. جمع البيانات: نقوم بجمع البريد الإلكتروني والاسم فقط لأغراض تسجيل الدخول، التواصل، ومتابعة الطلبات.</p>
                   <p>2. التخزين والأمان: يتم تخزين بيانات المستخدمين بأمان تام داخل قاعدة بيانات Firebase المشفرة وفق قواعد أمان صارمة تمنع وصول أي طرف غير مصرح له.</p>
                   <p>3. حقوقك: يحق لك في أي وقت تعديل اسمك أو طلب تحديث بياناتك من خلال صفحة "حسابي".</p>

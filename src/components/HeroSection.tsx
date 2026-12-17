@@ -1,5 +1,6 @@
 import React from 'react';
 import { Logo } from './Logo';
+import { AnimatedCounter } from './AnimatedCounter';
 import { AGENCY_STATS, SERVICES_DATA } from '../data/mockData';
 import { Sparkles, ArrowLeft, CheckCircle, Layers } from 'lucide-react';
 
@@ -22,8 +23,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section className="relative pt-28 sm:pt-36 lg:pt-40 pb-4">
       <div className="ib-container">
         <div className="ib-hero">
-          {/* Right column (Start in RTL): Editorial copy, CTAs, benefit chips */}
-          <div className="space-y-7 text-right">
+          {/* Right column (Start in RTL): Editorial copy, CTAs, benefit chips (Centered) */}
+          <div className="space-y-7 text-center">
             <div className="ib-eyebrow ib-chip">
               <span className="w-2 h-2 rounded-full bg-[#EF4A3C] shrink-0" />
               <span>وكالة إعلامية وإبداعية متكاملة - عقود شهرية وسنوية</span>
@@ -32,18 +33,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="space-y-4">
               <h1
                 className="font-black text-white tracking-tight"
-                style={{ fontSize: 'clamp(46px, 6.8vw, 96px)', lineHeight: 1.08 }}
+                style={{ fontSize: 'clamp(42px, 6.2vw, 88px)', lineHeight: 1.08 }}
               >
-                منصة ابتكـــار - <span className="text-[#EF4A3C]">ibtikar</span>
+                وكــــالـــة <span className="text-[#EF4A3C]">ابتكـــــار</span>
               </h1>
               <p className="text-lg sm:text-2xl font-bold text-[#ffb3aa] leading-relaxed">
                 صنّاع الهويّات الرقمية والحلول الإبداعية الممتازة للبراندات والمشاريع
               </p>
             </div>
 
-            <div className="space-y-3 max-w-2xl">
+            <div className="space-y-3 max-w-2xl mx-auto">
               <p className="text-base sm:text-lg text-[#C9CBEA] leading-[1.95]">
-                نحن في منصة إبتكار شريكك الإبداعي الأول نحو بناء حضور رقمي استثنائي ومميز. نؤمن بأن كل مشروع ناجح يبدأ بفكرة فريدة، ومن هنا جاءت رسالتنا لنحول أفكارك إلى تجارب بصرية وحملات تسويقية تخطف الأنظار وتترك أثراً لا يُنسى لدى جمهورك.
+                نحن في وكالة ابتكار شريكك الإبداعي الأول نحو بناء حضور رقمي استثنائي ومميز. نؤمن بأن كل مشروع ناجح يبدأ بفكرة فريدة، ومن هنا جاءت رسالتنا لنحول أفكارك إلى تجارب بصرية وحملات تسويقية تخطف الأنظار وتترك أثراً لا يُنسى لدى جمهورك.
               </p>
               <p className="text-sm sm:text-base text-[#9A9CC8] leading-[1.95]">
                 نقدم حلولاً متكاملة تجمع بين الدقة الفنية، والذوق الإبداعي الرفيع، والاحترافية العالية في إدارة وتطوير الهوية الرقمية للشركات، والمشاريع الناشئة، وصناع المحتوى.
@@ -51,7 +52,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             {/* Primary & Secondary CTAs */}
-            <div className="flex flex-wrap items-center gap-4 pt-1">
+            <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
               <button
                 onClick={onOpenOrderModal}
                 className="ib-btn ib-btn-coral"
@@ -71,7 +72,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             {/* 3 Benefit Chips */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
               {heroBullets.map((item) => (
                 <div
                   key={item}
@@ -86,13 +87,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           {/* Left column (End in RTL): Existing logo/brand card + 2 non-overlapping stat chips below */}
           <div className="grid grid-cols-2 gap-4">
-            <div className="col-span-2 ib-glass rounded-[34px] p-8 sm:p-11 relative">
-              <div className="flex items-center justify-between pb-6 border-b border-white/10">
-                <div className="text-right">
-                  <span className="text-xs font-bold text-[#ffb3aa] block mb-1">شعار وأصالة العلامة</span>
-                  <h3 className="text-xl sm:text-2xl font-black text-white">منصة ابتكار - Ibtikar</h3>
-                </div>
-                <span className="text-xs font-mono text-[#9A9CC8]" dir="ltr">@ibt1kar</span>
+            <div className="col-span-2 ib-glass rounded-[34px] p-8 sm:p-11 relative text-center">
+              <div className="flex flex-col items-center justify-center gap-1 pb-6 border-b border-white/10 text-center">
+                <span className="text-xs font-bold text-[#ffb3aa] block">شعار وأصالة العلامة</span>
+                <h3 className="text-xl sm:text-2xl font-black text-white">وكــــالـــة ابتكـــــار</h3>
+                <span className="text-xs font-mono text-[#9A9CC8] mt-1" dir="ltr">@ibt1kar</span>
               </div>
 
               <div className="py-10 sm:py-12 flex flex-col items-center justify-center text-center group">
@@ -105,7 +104,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </span>
               </div>
 
-              <div className="pt-6 border-t border-white/10 flex items-center justify-between text-xs sm:text-sm text-[#9A9CC8]">
+              <div className="pt-6 border-t border-white/10 flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-[#9A9CC8]">
                 <span>حلول بصرية وتسويقية متكاملة</span>
                 <span className="text-[#ffb3aa] font-semibold" dir="ltr">ibt1kar.com</span>
               </div>
@@ -113,9 +112,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             {/* Stat Chip 1 (Below card, non-overlapping) */}
             {AGENCY_STATS[0] && (
-              <div className="ib-chip rounded-[22px] px-5 py-4 text-center sm:text-right">
+              <div className="ib-chip rounded-[22px] px-5 py-4 text-center">
                 <div className="text-2xl sm:text-3xl font-black text-[#EF4A3C] leading-none" dir="ltr">
-                  {AGENCY_STATS[0].value}
+                  <AnimatedCounter value={AGENCY_STATS[0].value} />
                 </div>
                 <div className="text-xs font-semibold text-[#C9CBEA] mt-1.5">
                   {AGENCY_STATS[0].label}
@@ -125,9 +124,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             {/* Stat Chip 2 (Below card, non-overlapping) */}
             {AGENCY_STATS[1] && (
-              <div className="ib-chip rounded-[22px] px-5 py-4 text-center sm:text-right">
+              <div className="ib-chip rounded-[22px] px-5 py-4 text-center">
                 <div className="text-2xl sm:text-3xl font-black text-white leading-none" dir="ltr">
-                  {AGENCY_STATS[1].value}
+                  <AnimatedCounter value={AGENCY_STATS[1].value} />
                 </div>
                 <div className="text-xs font-semibold text-[#ffb3aa] mt-1.5">
                   {AGENCY_STATS[1].label}
@@ -152,7 +151,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   dir="ltr"
                 >
                   <span className={idx === 0 || idx === 2 ? 'text-[#EF4A3C]' : 'text-white'}>
-                    {stat.value}
+                    <AnimatedCounter value={stat.value} />
                   </span>
                 </div>
                 <div className="text-xs sm:text-sm font-semibold text-[#C9CBEA] mt-2">

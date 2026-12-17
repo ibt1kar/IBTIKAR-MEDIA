@@ -1,10 +1,16 @@
 import React, { useState } from 'react';
 import { useModalEffects } from '../hooks/useModalEffects';
+import { AnimatedCounter } from './AnimatedCounter';
 import { Award, CheckCircle2, Star, Building2, Search, X } from 'lucide-react';
 
 interface ClientsGridSectionProps {
   onOpenOrderModal?: () => void;
 }
+
+const normalizeDigitsOnly = (val: string) =>
+  val
+    .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+    .replace(/\D/g, '');
 
 export const ClientsGridSection: React.FC<ClientsGridSectionProps> = ({ onOpenOrderModal }) => {
   // 25 client logos (excluding original #16 and #20, reordered sequentially 1 to 25)
@@ -16,7 +22,7 @@ export const ClientsGridSection: React.FC<ClientsGridSectionProps> = ({ onOpenOr
   const allLogos = sourceImageNumbers.map((imgNum, index) => ({
     id: index + 1,
     src: `/${imgNum}.png`,
-    alt: `شريك نجاح منصة ابتكار #${index + 1}`,
+    alt: `شريك نجاح وكالة ابتكار ${index + 1}`,
   }));
 
   const [selectedLogo, setSelectedLogo] = useState<typeof allLogos[0] | null>(null);
@@ -35,7 +41,7 @@ export const ClientsGridSection: React.FC<ClientsGridSectionProps> = ({ onOpenOr
         <div className="ib-glass rounded-[36px] p-[clamp(24px,4vw,52px)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Side 1: Text + Existing Stats + Search */}
-            <div className="lg:col-span-5 space-y-6 text-right">
+            <div className="lg:col-span-5 space-y-6 text-center">
               <div className="ib-eyebrow ib-chip">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#EF4A3C]" />
                 <span>شبكة شركاء النجاح الموثوقة</span>
@@ -46,20 +52,20 @@ export const ClientsGridSection: React.FC<ClientsGridSectionProps> = ({ onOpenOr
               </h2>
 
               <p className="ib-sub">
-                فخورون بالتعاون والشراكة مع أكثر من 25 جهة وعلامة تجارية رائدة ومشاريع نوعية، حيث شاركناهم رحلة صناعة وتطوير الهوية وإدارة الحضور الرقمي وتحقيق أرقام قياسية.
+                فخورون بالتعاون والشراكة مع أكثر من <AnimatedCounter value="25" /> جهة وعلامة تجارية رائدة ومشاريع نوعية، حيث شاركناهم رحلة صناعة وتطوير الهوية وإدارة الحضور الرقمي وتحقيق أرقام قياسية.
               </p>
 
               {/* Existing Quick Metrics (spacing & hairline divider only, no inner boxes) */}
               <div className="pt-5 border-t border-white/10 space-y-3 text-sm font-semibold text-[#C9CBEA]">
-                <div className="flex items-center gap-3">
+                <div className="flex items-center justify-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#EF4A3C] shrink-0" />
-                  <span>25 شريك نجاح وعلامة تجارية</span>
+                  <span><AnimatedCounter value="25" /> شريك نجاح وعلامة تجارية</span>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center justify-center gap-2.5">
                   <Star className="w-4 h-4 text-[#EF4A3C] shrink-0" />
-                  <span>نسبة رضا وتجديد عقود 98%</span>
+                  <span>نسبة رضا وتجديد عقود <AnimatedCounter value="98%" /></span>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center justify-center gap-2.5">
                   <Award className="w-4 h-4 text-[#EF4A3C] shrink-0" />
                   <span>قطاعات حكومية، تجارية، وإبداعية</span>
                 </div>
@@ -67,31 +73,33 @@ export const ClientsGridSection: React.FC<ClientsGridSectionProps> = ({ onOpenOr
 
               {/* Search & Count Header */}
               <div className="pt-5 border-t border-white/10 space-y-3">
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center justify-center gap-3">
                   <span className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
                     <Building2 className="w-4 h-4 text-[#EF4A3C]" />
                     <span>جميع شعارات الشركاء</span>
                   </span>
                   <span className="text-xs font-mono font-bold text-[#ffb3aa]">
-                    {filteredLogos.length} شعار
+                    (<AnimatedCounter value={filteredLogos.length} /> شعار)
                   </span>
                 </div>
 
                 <div className="relative w-full">
                   <input
                     type="text"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
                     placeholder="بحث برقم الشريك (1 - 25)..."
                     value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
+                    onChange={(e) => setSearchTerm(normalizeDigitsOnly(e.target.value))}
                     aria-label="بحث برقم الشريك"
-                    className="w-full glass-input min-h-[44px] px-4 py-2.5 pl-10 text-xs sm:text-sm text-white placeholder-[#9A9CC8]"
+                    className="w-full glass-input min-h-[44px] px-4 py-2.5 pl-10 text-xs sm:text-sm text-white placeholder-[#9A9CC8] text-center"
                   />
                   <Search className="w-4 h-4 text-[#9A9CC8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>
               </div>
 
               {/* CTAs */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 {onOpenOrderModal && (
                   <button
                     onClick={() => onOpenOrderModal()}
@@ -134,7 +142,7 @@ export const ClientsGridSection: React.FC<ClientsGridSectionProps> = ({ onOpenOr
                         }}
                       />
                       <span className="absolute bottom-2 left-2.5 text-[10px] font-mono font-bold text-[#9A9CC8] group-hover:text-[#ffb3aa] transition-colors">
-                        #{client.id.toString().padStart(2, '0')}
+                        {client.id.toString().padStart(2, '0')}
                       </span>
                     </button>
                   ))}
@@ -178,9 +186,9 @@ export const ClientsGridSection: React.FC<ClientsGridSectionProps> = ({ onOpenOr
               <div className="space-y-2 pt-2">
                 <div className="inline-flex items-center gap-1.5 text-[#ffb3aa] font-bold text-xs">
                   <Award className="w-4 h-4 text-[#EF4A3C]" />
-                  <span>شريك نجاح #{selectedLogo.id.toString().padStart(2, '0')}</span>
+                  <span>شريك نجاح رقم {selectedLogo.id.toString().padStart(2, '0')}</span>
                 </div>
-                <h3 className="text-lg sm:text-xl font-bold text-white">شريك نجاح منصة ابتكار</h3>
+                <h3 className="text-lg sm:text-xl font-bold text-white">شريك نجاح وكالة ابتكار</h3>
               </div>
 
               <div className="w-full h-56 sm:h-64 rounded-[20px] p-6 flex items-center justify-center bg-transparent">

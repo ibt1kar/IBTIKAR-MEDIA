@@ -840,9 +840,35 @@ body:has(input:focus, textarea:focus, select:focus) .shortcuts-nav {
 }
 
 /* Section header pattern */
-.ib-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;font-size:14px;font-weight:600;color:#ffd0ca}
-.ib-h2{margin:0;font-size:clamp(32px,4.2vw,56px);line-height:1.18;font-weight:700;color:var(--ib-text)}
-.ib-sub{margin:0;font-size:18px;line-height:1.95;color:#B4B6DC;max-width:720px}
+.ib-eyebrow{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:7px 16px;border-radius:999px;font-size:14px;font-weight:600;color:#ffd0ca}
+.ib-h2{margin:0;font-size:clamp(28px,3.8vw,50px);line-height:1.22;font-weight:700;color:var(--ib-text)}
+.ib-sub{margin:0 auto;font-size:18px;line-height:1.95;color:#B4B6DC;max-width:720px}
+
+/* Single-line service & package titles with adaptive font sizing */
+.ib-service-title{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:100%;
+  font-size:clamp(13px, 3.6vw, 20px);
+  line-height:1.35;
+}
+@media (min-width:901px){
+  .ib-c4 .ib-service-title{font-size:clamp(13px, 1.25vw, 16px)}
+  .ib-c5 .ib-service-title{font-size:clamp(14px, 1.45vw, 19px)}
+  .ib-c6 .ib-service-title,.ib-c7 .ib-service-title{font-size:clamp(16px, 1.7vw, 22px)}
+}
+.ib-package-title{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:100%;
+  font-size:clamp(14px, 3.6vw, 19px);
+  line-height:1.35;
+}
+@media (min-width:1001px){
+  .ib-package-title{font-size:clamp(14px, 1.35vw, 19px)}
+}
 
 /* Buttons */
 .ib-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;box-sizing:border-box;

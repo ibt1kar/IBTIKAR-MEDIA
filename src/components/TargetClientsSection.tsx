@@ -81,8 +81,8 @@ export const TargetClientsSection: React.FC<TargetClientsSectionProps> = ({ onOp
   return (
     <section id="targets" className="ib-sec">
       <div className="ib-container">
-        {/* Start-Aligned Section Header */}
-        <div className="space-y-4 mb-12 text-right">
+        {/* Centered Section Header */}
+        <div className="space-y-4 mb-12 text-center">
           <div className="ib-eyebrow ib-chip">
             <span className="w-1.5 h-1.5 rounded-full bg-[#EF4A3C]" />
             <span>شركاء النجاح والقطاعات المستهدفة</span>
@@ -126,25 +126,25 @@ export const TargetClientsSection: React.FC<TargetClientsSectionProps> = ({ onOp
           </div>
 
           {/* Left Panel (End in RTL): Sector Strategy Detail Glass Card */}
-          <div className="ib-glass rounded-[32px] p-[clamp(28px,4vw,48px)] flex flex-col justify-between gap-8 text-right">
+          <div className="ib-glass rounded-[32px] p-[clamp(28px,4vw,48px)] flex flex-col justify-between gap-8 text-center">
             <div className="space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-center gap-3">
                 <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#ffb3aa]">
                   <ActiveIcon className="w-5 h-5 text-[#EF4A3C]" />
                   <span>خطة العمل المقترحة لقطاع:</span>
                   <strong className="text-white">{activeClient.title}</strong>
                 </div>
-                <span className="text-xs font-semibold text-[#9A9CC8]">حلول مخصصة</span>
+                <span className="text-xs font-semibold text-[#9A9CC8]">• حلول مخصصة</span>
               </div>
 
               <h3
                 className="font-bold text-white leading-[1.2]"
-                style={{ fontSize: 'clamp(28px, 3.2vw, 46px)' }}
+                style={{ fontSize: 'clamp(26px, 3vw, 42px)' }}
               >
                 {activeClient.title}
               </h3>
 
-              <p className="text-base sm:text-lg text-[#C9CBEA] leading-[1.9]">
+              <p className="text-base sm:text-lg text-[#C9CBEA] leading-[1.9] max-w-2xl mx-auto">
                 {activeClient.description}
               </p>
 
@@ -152,7 +152,7 @@ export const TargetClientsSection: React.FC<TargetClientsSectionProps> = ({ onOp
                 <h4 className="text-lg sm:text-xl font-bold text-white">
                   كيف ننمي نشاطك في {activeClient.title}؟
                 </h4>
-                <p className="text-sm sm:text-base text-[#C9CBEA] leading-[1.9]">
+                <p className="text-sm sm:text-base text-[#C9CBEA] leading-[1.9] max-w-2xl mx-auto">
                   <strong className="text-[#ffb3aa]">المنهجية:</strong> {activeClient.growthStrategy}
                 </p>
               </div>
@@ -161,7 +161,7 @@ export const TargetClientsSection: React.FC<TargetClientsSectionProps> = ({ onOp
                 <h4 className="text-xs sm:text-sm font-bold text-[#9A9CC8]">
                   أبرز الخدمات الموصى بها لهذا القطاع:
                 </h4>
-                <div className="flex flex-wrap gap-2.5">
+                <div className="flex flex-wrap justify-center gap-2.5">
                   {activeClient.topServices.map((srv, idx) => (
                     <span
                       key={idx}
@@ -180,7 +180,7 @@ export const TargetClientsSection: React.FC<TargetClientsSectionProps> = ({ onOp
               <p className="text-xs sm:text-sm text-[#9A9CC8]">
                 هل تمتلك براند أو مشروع في مجال <strong className="text-white">{activeClient.title}</strong>؟
               </p>
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center justify-center gap-3">
                 <button
                   onClick={onOpenOrderModal}
                   className="ib-btn ib-btn-coral"

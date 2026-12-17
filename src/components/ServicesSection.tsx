@@ -64,8 +64,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenOrderMod
   return (
     <section id="services" className="ib-sec">
       <div className="ib-container">
-        {/* Start-Aligned Section Header */}
-        <div className="space-y-4 mb-12 text-right">
+        {/* Centered Section Header */}
+        <div className="space-y-4 mb-12 text-center">
           <div className="ib-eyebrow ib-chip">
             <span className="w-1.5 h-1.5 rounded-full bg-[#EF4A3C]" />
             <span>خدماتنا الإبداعية المتكاملة</span>
@@ -88,11 +88,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenOrderMod
             return (
               <div
                 key={service.id}
-                className={`${spanClass} ib-glass ib-lift rounded-[30px] p-[clamp(26px,3vw,40px)] min-h-[300px] flex flex-col justify-between group`}
+                className={`${spanClass} ib-glass ib-lift rounded-[30px] p-[clamp(20px,2.5vw,36px)] min-h-[300px] flex flex-col justify-between group text-center`}
               >
-                <div className="flex flex-col flex-1 space-y-4">
+                <div className="flex flex-col flex-1 items-center space-y-4 min-w-0">
                   {/* Small stroke icon + index number */}
-                  <div className="flex items-center justify-between gap-3">
+                  <div className="w-full flex items-center justify-between gap-3">
                     <IconComponent className="w-6 h-6 text-[#EF4A3C] stroke-[1.75]" />
                     <span className="text-sm font-mono font-bold text-[#9A9CC8]" dir="ltr">
                       {indexNumber}
@@ -106,8 +106,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenOrderMod
                     </div>
                   )}
 
-                  {/* Title (24-30px) */}
-                  <h3 className="text-[24px] sm:text-[28px] font-bold text-white leading-[1.3]">
+                  {/* Single-line adaptive title */}
+                  <h3
+                    className="ib-service-title font-bold text-white"
+                    title={service.title}
+                  >
                     {service.title}
                   </h3>
 
@@ -140,8 +143,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenOrderMod
         </div>
 
         {/* Full-Width Coral Banner */}
-        <div className="mt-6 ib-glass-coral rounded-[30px] p-[clamp(24px,3.5vw,40px)] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-2 text-right">
+        <div className="mt-6 ib-glass-coral rounded-[30px] p-[clamp(24px,3.5vw,40px)] flex flex-col items-center text-center justify-center gap-5">
+          <div className="space-y-2 max-w-2xl mx-auto">
             <h4 className="text-xl sm:text-2xl font-bold text-white">
               ترغب في تصميم منفرد أو حزمة خاصة؟
             </h4>
@@ -166,7 +169,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenOrderMod
           onClick={() => setSelectedService(null)}
         >
           <div
-            className="relative w-full max-w-2xl glass-panel glass-modal rounded-3xl p-6 sm:p-8 shadow-2xl my-8 text-right"
+            className="relative w-full max-w-2xl glass-panel glass-modal rounded-3xl p-6 sm:p-8 shadow-2xl my-8 text-center"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -178,13 +181,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenOrderMod
             </button>
 
             <div className="space-y-6">
-              <div className="flex items-center gap-3 pl-12">
+              <div className="flex flex-col items-center gap-2 pt-2">
                 <div className="p-3 rounded-2xl text-[#EF4A3C]">
                   {React.createElement(getIcon(selectedService.iconName), { className: 'w-7 h-7' })}
                 </div>
                 <div>
-                  <h3 className="text-2xl font-black text-white">{selectedService.title}</h3>
-                  <p className="text-xs text-[#ffb3aa] font-bold">منصة ابتكار - حلول إعلامية وإبداعية</p>
+                  <h3 className="text-xl sm:text-2xl font-black text-white">{selectedService.title}</h3>
+                  <p className="text-xs text-[#ffb3aa] font-bold mt-1">وكالة ابتكار - حلول إعلامية وإبداعية</p>
                 </div>
               </div>
 
@@ -194,10 +197,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenOrderMod
 
               <div className="pt-4 border-t border-white/10">
                 <h4 className="text-sm font-black text-white mb-3">مخرجات الخدمة والتسليمات:</h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-center">
                   {selectedService.deliverables.map((item, idx) => (
-                    <div key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-[#C9CBEA]">
-                      <Check className="w-4 h-4 text-[#EF4A3C] shrink-0 mt-0.5" />
+                    <div key={idx} className="flex items-center justify-center gap-2 text-xs sm:text-sm text-[#C9CBEA]">
+                      <Check className="w-4 h-4 text-[#EF4A3C] shrink-0" />
                       <span>{item}</span>
                     </div>
                   ))}

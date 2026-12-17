@@ -3,6 +3,14 @@ import { useModalEffects } from '../hooks/useModalEffects';
 import { SERVICES_DATA, SERVICE_PACKAGES_DATA, AGENCY_SOCIALS } from '../data/mockData';
 import { X, Sparkles, Send, CheckCircle2, MessageSquare, ShieldCheck, CreditCard, Layers, PenTool } from 'lucide-react';
 
+const sanitizeDigitsOnly = (val: string) =>
+  val
+    .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+    .replace(/\D/g, '');
+
+const stripCodeCharacters = (val: string) =>
+  val.replace(/[<>{}[\]\\`~^$|=#]/g, '');
+
 interface ServiceOrderModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -109,7 +117,7 @@ export const ServiceOrderModal: React.FC<ServiceOrderModalProps> = ({
       detailsText = `طلب خاص / تصميم منفرد بحسب الاحتياج`;
     }
 
-    const message = `مرحباً منصة ابتكار Ibtikar
+    const message = `مرحباً وكالة ابتكار
 أود طلب تنفيذ:
 الاسم: ${clientName || 'غير محدد'}
 نوع النشاط / البراند: ${businessType || 'غير محدد'}
@@ -131,13 +139,13 @@ ${notes || 'لا يوجد ملاحظات إضافية'}`;
       onClick={onClose}
     >
       <div 
-        className="relative w-full max-w-2xl max-h-[calc(100dvh-24px)] overflow-y-auto glass-panel glass-modal rounded-3xl p-5 sm:p-8 shadow-2xl my-auto text-right custom-scrollbar overscroll-contain"
+        className="relative w-full max-w-2xl max-h-[calc(100dvh-24px)] overflow-y-auto glass-panel glass-modal rounded-3xl p-5 sm:p-8 shadow-2xl my-auto text-center custom-scrollbar overscroll-contain"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 left-4 min-w-[44px] min-h-[44px] p-2.5 rounded-full glass-panel hover:bg-white/10 text-gray-300 hover:text-white transition-colors flex items-center justify-center cursor-pointer"
+          className="absolute top-4 left-4 min-w-[44px] min-h-[44px] p-2 rounded-full glass-panel hover:bg-white/10 text-gray-300 hover:text-white transition-colors flex items-center justify-center cursor-pointer"
           aria-label="إغلاق"
         >
           <X className="w-5 h-5" />
@@ -150,7 +158,7 @@ ${notes || 'لا يوجد ملاحظات إضافية'}`;
             </div>
             <h3 className="text-2xl font-black text-white">تم تجهيز طلبك بنجاح</h3>
             <p className="text-[var(--text-muted)] max-w-md mx-auto text-sm leading-relaxed">
-              اضغط على الزر أدناه لفتح محادثة الواتساب المباشرة مع فريق منصة ابتكار وإرسال تفاصيل طلبك فوراً.
+              اضغط على الزر أدناه لفتح محادثة الواتساب المباشرة مع فريق وكالة ابتكار وإرسال تفاصيل طلبك فوراً.
             </p>
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
               <a
@@ -179,13 +187,13 @@ ${notes || 'لا يوجد ملاحظات إضافية'}`;
         ) : (
           <div>
             {/* Header */}
-            <div className="flex items-center gap-3 mb-6">
+            <div className="flex flex-col items-center gap-2 mb-6 text-center pt-2">
               <div className="p-3 rounded-2xl bg-[var(--accent-coral)]/20 border border-[var(--accent-coral)]/40 text-[var(--accent-coral)]">
                 <Sparkles className="w-6 h-6" />
               </div>
               <div>
-                <h2 className="text-2xl font-black text-white">اطلب باقتك أو خدمتك من ابتكار</h2>
-                <p className="text-xs text-[var(--text-muted)]">
+                <h2 className="text-xl sm:text-2xl font-black text-white">اطلب باقتك أو خدمتك من ابتكار</h2>
+                <p className="text-xs text-[var(--text-muted)] mt-1">
                   حلول تسويقية وتصميمية ممتازة تناسب أهداف براندك
                 </p>
               </div>
@@ -320,55 +328,58 @@ ${notes || 'لا يوجد ملاحظات إضافية'}`;
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-gray-300 mb-1">
-                    اسمك الكريـم *
+                    1. اسمك الكريـم *
                   </label>
                   <input
                     type="text"
                     required
                     placeholder="مثال: عبدالله العتيبي"
                     value={clientName}
-                    onChange={(e) => setClientName(e.target.value)}
-                    className="w-full glass-input rounded-xl px-4 py-2.5 text-sm"
+                    onChange={(e) => setClientName(stripCodeCharacters(e.target.value))}
+                    className="w-full glass-input rounded-xl px-4 py-2.5 text-sm text-center"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-gray-300 mb-1">
-                    رقم الجوال / الواتساب *
+                    2. رقم الجوال / الواتساب (أرقام فقط) *
                   </label>
                   <input
                     type="tel"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
                     required
-                    placeholder="مثال: 0501234567"
+                    placeholder="0501234567"
                     value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    className="w-full glass-input rounded-xl px-4 py-2.5 text-sm dir-ltr text-right"
+                    onChange={(e) => setPhone(sanitizeDigitsOnly(e.target.value))}
+                    className="w-full glass-input rounded-xl px-4 py-2.5 text-sm text-center font-mono"
+                    dir="ltr"
                   />
                 </div>
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-gray-300 mb-1">
-                  نوع النشاط أو اسم البراند / الشركة
+                  3. نوع النشاط أو اسم البراند / الشركة
                 </label>
                 <input
                   type="text"
-                  placeholder="مثال: مطعم سحابي / متجر عطور / شركة مقاولات"
+                  placeholder="مثال: مطعم سحابي، متجر عطور، شركة مقاولات"
                   value={businessType}
-                  onChange={(e) => setBusinessType(e.target.value)}
-                  className="w-full glass-input rounded-xl px-4 py-2.5 text-sm"
+                  onChange={(e) => setBusinessType(stripCodeCharacters(e.target.value))}
+                  className="w-full glass-input rounded-xl px-4 py-2.5 text-sm text-center"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-gray-300 mb-1">
-                  تفاصيل الإضافة أو الملاحظات
+                  4. تفاصيل الإضافة أو الملاحظات
                 </label>
                 <textarea
                   rows={3}
                   placeholder="اكتب أهدافك، المنصات المفضلة، أو أي تفاصيل ترغب بإطلاع فريق ابتكار عليها..."
                   value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
-                  className="w-full glass-input rounded-xl px-4 py-2.5 text-sm resize-none"
+                  onChange={(e) => setNotes(stripCodeCharacters(e.target.value))}
+                  className="w-full glass-input rounded-xl px-4 py-2.5 text-sm resize-none text-center"
                 ></textarea>
               </div>
 

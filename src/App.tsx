@@ -148,12 +148,12 @@ export default function App() {
             {activeTab === 'contact' && (
               <section className="ib-sec pt-32 pb-12">
                 <div className="ib-container space-y-12">
-                  <div className="space-y-4 text-right">
+                  <div className="space-y-4 text-center">
                     <div className="ib-eyebrow ib-chip">
                       <Send className="w-3.5 h-3.5 text-[#EF4A3C]" />
                       <span>تواصل مباشر وطلب استشارة</span>
                     </div>
-                    <h1 className="ib-h2">تواصل مع منصة ابتكار</h1>
+                    <h1 className="ib-h2">تواصل مع وكالة ابتكار</h1>
                     <p className="ib-sub">
                       نحن هنا لمساعدتك في اختيار الخدمة أو الباقة المناسبة أو صياغة طلب مخصص يناسب أهداف براندك.
                     </p>
@@ -166,32 +166,30 @@ export default function App() {
                         href="https://wa.me/966593363878"
                         target="_blank"
                         rel="noreferrer"
-                        className="ib-glass ib-lift p-6 sm:p-8 rounded-[30px] flex items-center justify-between gap-4 group"
+                        className="ib-glass ib-lift p-6 sm:p-8 rounded-[30px] flex flex-col items-center text-center justify-center gap-4 group"
                       >
-                        <div className="flex items-center gap-4">
-                          <div className="w-12 h-12 flex items-center justify-center shrink-0">
-                            <img
-                              src="/واتس.png"
-                              alt="واتساب منصة ابتكار"
-                              className="w-full h-full object-contain"
-                              referrerPolicy="no-referrer"
-                            />
-                          </div>
-                          <div>
-                            <h3 className="text-lg font-bold text-white">محادثة واتساب مباشرة (0593363878)</h3>
-                            <p className="text-xs sm:text-sm text-[#C9CBEA] mt-1">
-                              رد سريع وتنسيق فوري للمتطلبات والعقود
-                            </p>
-                          </div>
+                        <div className="w-12 h-12 flex items-center justify-center shrink-0">
+                          <img
+                            src="/واتس.png"
+                            alt="واتساب وكالة ابتكار"
+                            className="w-full h-full object-contain"
+                            referrerPolicy="no-referrer"
+                          />
+                        </div>
+                        <div>
+                          <h3 className="text-lg font-bold text-white">محادثة واتساب مباشرة (0593363878)</h3>
+                          <p className="text-xs sm:text-sm text-[#C9CBEA] mt-1">
+                            رد سريع وتنسيق فوري للمتطلبات والعقود
+                          </p>
                         </div>
                         <span className="text-xs font-bold text-emerald-400 group-hover:underline shrink-0">
                           تحدث معنا ←
                         </span>
                       </a>
 
-                      <div className="ib-glass p-6 sm:p-8 rounded-[30px] space-y-3 text-right">
+                      <div className="ib-glass p-6 sm:p-8 rounded-[30px] space-y-3 text-center">
                         <h4 className="text-sm font-bold text-white">معرف الحسابات الرسمية:</h4>
-                        <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                        <div className="pt-3 border-t border-white/10 flex flex-col items-center justify-center gap-2 text-xs sm:text-sm">
                           <span className="text-[#C9CBEA] font-semibold">
                             المعرف الموحد بجميع المنصات (Snapchat / TikTok / Instagram):
                           </span>
@@ -201,12 +199,12 @@ export default function App() {
                     </div>
 
                     {/* Direct Instant Order Trigger Box */}
-                    <div className="ib-glass-coral p-7 sm:p-9 rounded-[30px] space-y-6 text-right">
-                      <div className="flex items-center gap-3">
+                    <div className="ib-glass-coral p-7 sm:p-9 rounded-[30px] space-y-6 text-center">
+                      <div className="flex flex-col items-center gap-3">
                         <Sparkles className="w-6 h-6 text-[#EF4A3C] shrink-0" />
                         <div>
                           <h3 className="text-xl font-bold text-white">اطلب باقتك أو خدمتك الآن</h3>
-                          <p className="text-xs sm:text-sm text-[#C9CBEA]">
+                          <p className="text-xs sm:text-sm text-[#C9CBEA] mt-1">
                             اختر من بين باقاتنا وخدماتنا الإبداعية
                           </p>
                         </div>
