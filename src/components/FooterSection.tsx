@@ -196,7 +196,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ setActiveTab, onOp
         {/* Muted Copyright Line & Scroll to Top below glass panel */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-2 text-xs text-[#9A9CC8] text-center">
           <p className="text-center">
-            © {new Date().getFullYear()} <strong className="text-white">وكــــالـــة ابتكـــــار</strong>. جميع الحقوق محفوظة. وكالة إعلامية وإبداعية متكاملة.
+            © {new Date().getFullYear()} <strong className="text-white whitespace-nowrap">وكــــالـــة ابتكـــــار</strong>. جميع الحقوق محفوظة. وكالة إعلامية وإبداعية متكاملة.
           </p>
 
           <button

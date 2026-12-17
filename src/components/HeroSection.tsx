@@ -31,10 +31,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             <div className="space-y-4">
-              <h1
-                className="font-black text-white tracking-tight"
-                style={{ fontSize: 'clamp(42px, 6.2vw, 88px)', lineHeight: 1.08 }}
-              >
+              <h1 className="ib-hero-title font-black text-white tracking-tight">
                 وكــــالـــة <span className="text-[#EF4A3C]">ابتكـــــار</span>
               </h1>
               <p className="text-lg sm:text-2xl font-bold text-[#ffb3aa] leading-relaxed">
@@ -90,7 +87,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="col-span-2 ib-glass rounded-[34px] p-8 sm:p-11 relative text-center">
               <div className="flex flex-col items-center justify-center gap-1 pb-6 border-b border-white/10 text-center">
                 <span className="text-xs font-bold text-[#ffb3aa] block">شعار وأصالة العلامة</span>
-                <h3 className="text-xl sm:text-2xl font-black text-white">وكــــالـــة ابتكـــــار</h3>
+                <h3 className="text-lg sm:text-2xl font-black text-white whitespace-nowrap">وكــــالـــة ابتكـــــار</h3>
                 <span className="text-xs font-mono text-[#9A9CC8] mt-1" dir="ltr">@ibt1kar</span>
               </div>
 
