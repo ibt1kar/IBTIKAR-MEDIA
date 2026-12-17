@@ -88,7 +88,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenOrderMod
             return (
               <div
                 key={service.id}
-                className={`${spanClass} ib-glass ib-lift rounded-[30px] p-[clamp(20px,2.5vw,36px)] min-h-[300px] flex flex-col justify-between group text-center`}
+                className={`${spanClass} ib-glass ib-lift rounded-[30px] p-[clamp(18px,2.1vw,32px)] min-h-[300px] flex flex-col justify-between group text-center`}
               >
                 <div className="flex flex-col flex-1 items-center space-y-4 min-w-0">
                   {/* Small stroke icon + index number */}
